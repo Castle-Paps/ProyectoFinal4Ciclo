@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios Elegidos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Servicios Elegidos para la Reserva #<span th:text="${reservaId}"></span></h4>
+        </div>
+        <div class="card-body">
+
+            <ul class="list-group list-group-flush mb-3" th:if="${!#lists.isEmpty(serviciosElegidos)}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="rs : ${serviciosElegidos}">
+                    <span class="fw-semibold text-dark" th:text="${rs.servicio.nombre}"></span>
+                    <a th:href="@{/users/eliminarServicios/{reservaId}/{servicioId}(reservaId=${rs.reserva.reservaID}, servicioId=${rs.servicio.servicioID})}"
+                       class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </li>
+            </ul>
+
+            <div class="alert alert-info text-center" th:if="${#lists.isEmpty(serviciosElegidos)}">
+                No hay servicios agregados
+            </div>
+
+            <div class="text-end">
+                <a th:href="@{/users/reservados}" class="btn btn-secondary">Volver a Reservas</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

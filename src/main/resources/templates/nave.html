@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Hotel IDAT</title>
+    <link th:href="@{/css/bootstrap/bootstrap.css}" rel="stylesheet"/>
+    <script th:src="@{/js/bootstrap/bootstrap.bundle.js}" type="application/javascript"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" th:fragment="menu">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" th:href="@{/home}">Hotel IDAT</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item" sec:authorize="hasRole('Usuario')">
+                    <a class="nav-link" th:href="@{/users/listados}">Listado</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('Administrador')">
+                    <a class="nav-link" th:href="@{/paseadmin/habitacion}">Zona Admin</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('Administrador')">
+                    <a class="nav-link" th:href="@{/paseadmin/reservas}">Reservas</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('Administrador')">
+                    <a class="nav-link" th:href="@{/paseadmin/service/servicio}">Servicios</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('Usuario')">
+                    <a class="nav-link" th:href="@{/users/reservados}">Mis Reservas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#info">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#habitaciones">Habitaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#sedes">Sedes</a>
+                </li>
+                <li class="nav-item d-flex align-items-center" th:if="${session.nomusuario != null}">
+                    <img th:src="@{/images/Perfil.jpg}" alt="Perfil" width="35" height="35" class="rounded-circle me-2 border"/>
+                    <span class="fw-semibold" th:text="${session.nomusuario}">Usuario</span>
+                </li>
+                <li class="nav-item" th:if="${session.nomusuario == null}">
+                    <a class="nav-link" th:href="@{/auth/login}">Iniciar Sesión</a>
+                </li>
+                <li class="nav-item" th:if="${session.nomusuario == null}">
+                    <a class="nav-link" th:href="@{/auth/registro}">Registrarse</a>
+                </li>
+                <li class="nav-item" th:if="${session.nomusuario != null}">
+                    <a class="nav-link text-danger fw-semibold" th:href="@{/logout}">Salir</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

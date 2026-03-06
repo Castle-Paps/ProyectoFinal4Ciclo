@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head th:insert="~{layout::head}">
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<nav th:insert="~{layout::menu}"></nav>
+<div class="card">
+  <div class="card-header text-bg-success">
+    Mantenimiento de Productos:
+  </div>
+  <div class="card-body">
+    <a th:href="@{/product/create}" class="btn btn-success">Crear</a>
+    <hr />
+    <table class="table table-hover">
+      <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Precio Unitario</th>
+        <th scope="col">Categoria</th>
+        <th scope="col">Proveedor</th>
+        <th scope="col">Actualizar</th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr th:each="product :${productlist}">
+          <td th:text="${product.productid}"></td>
+          <td th:text="${product.productname}"></td>
+          <td th:text="${product.unitprice}"></td>
+          <td th:text="${product.category.categoryname}"></td>
+          <td th:text="${product.supplier.companyname}"></td>
+          <td><a th:href="@{/product/edit/{id}(id=${product.productid})}" class="btn btn-secondary">Editar</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

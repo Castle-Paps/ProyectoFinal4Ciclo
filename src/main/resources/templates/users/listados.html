@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Administrador - Habitaciones</title>
+    <link rel="stylesheet" th:href="@{/css/habitacion.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav th:replace="~{nave::menu}"></nav>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="text-primary fw-bold">¡Estas a Punto de Reservar Tu Habitación!</h1>
+        <p class="text-muted">Explora nuestras habitaciones disponibles y elige la ideal para ti.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4" th:each="hab : ${habitaciones}">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-success fw-bold">Habitación N° <span th:text="${hab.numeroHabitacion}"></span></h5>
+                    <p class="card-text mb-1"><strong>Sede:</strong> <span th:text="${hab.sede.nombre}"></span></p>
+                    <p class="card-text mb-1"><strong>Tipo:</strong> <span th:text="${hab.tipoHabitacion.nombre}"></span></p>
+                    <p class="card-text mb-1"><strong>Precio:</strong> S/. <span th:text="${hab.tipoHabitacion.precio}"></span></p>
+                    <p class="card-text mb-3"><span class="badge bg-info" th:text="${hab.estado.nombre}"></span></p>
+                    <a th:href="@{/users/fechareserva/{id}(id=${hab.habitacionID})}"
+                       class="btn btn-warning w-100">Reservar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
